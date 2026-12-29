@@ -151,6 +151,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  const openCart = useCallback(() => setIsCartOpen(true), []);
+  const closeCart = useCallback(() => setIsCartOpen(false), []);
+  const openSearch = useCallback(() => setIsSearchOpen(true), []);
+  const closeSearch = useCallback(() => setIsSearchOpen(false), []);
+  const toggleMobileMenu = useCallback(() => setIsMobileMenuOpen((prev) => !prev), []);
+  const closeMobileMenu = useCallback(() => setIsMobileMenuOpen(false), []);
+  const openQuickView = useCallback((product: Product) => setQuickViewProduct(product), []);
+  const closeQuickView = useCallback(() => setQuickViewProduct(null), []);
+
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const cartSubtotal = cart.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -174,14 +183,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         updateQuantity,
         clearCart,
         toggleWishlist,
-        openCart: () => setIsCartOpen(true),
-        closeCart: () => setIsCartOpen(false),
-        openSearch: () => setIsSearchOpen(true),
-        closeSearch: () => setIsSearchOpen(false),
-        toggleMobileMenu: () => setIsMobileMenuOpen((prev) => !prev),
-        closeMobileMenu: () => setIsMobileMenuOpen(false),
-        openQuickView: (product) => setQuickViewProduct(product),
-        closeQuickView: () => setQuickViewProduct(null),
+        openCart,
+        closeCart,
+        openSearch,
+        closeSearch,
+        toggleMobileMenu,
+        closeMobileMenu,
+        openQuickView,
+        closeQuickView,
       }}
     >
       {children}

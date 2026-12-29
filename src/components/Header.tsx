@@ -140,15 +140,30 @@ export function Header() {
   useEffect(() => {
     closeMobileMenu();
     setActiveMega(null);
-  }, [pathname, closeMobileMenu]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveMega(null);
+      if (e.key === "Escape") {
+        setActiveMega(null);
+        closeMobileMenu();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [closeMobileMenu]);
 
   const handleOpenMega = (key?: NavItem["megaKey"]) => {
     if (closeTimerRef.current) {
