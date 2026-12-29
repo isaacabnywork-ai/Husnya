@@ -240,11 +240,15 @@ export function Header() {
             </div>
           </div>
 
-          {/* Center: Uploaded HUSNYA Logo (transparent PNG on mobile only, original on desktop) */}
+          {/* Center: Uploaded HUSNYA Logo (light PNG on transparent mobile header, dark PNG on scrolled mobile, original on desktop) */}
           <div className="flex justify-center">
             <Link href="/" aria-label="Husnya by Divya Jaiswal Home" className="block">
               <Image
-                src="/images/husnya-logo-transparent.png"
+                src={
+                  isMobileTransparent
+                    ? "/images/husnya-logo-mobile-light.png"
+                    : "/images/husnya-logo-transparent.png"
+                }
                 alt="Husnya by Divya Jaiswal"
                 width={185}
                 height={114}
