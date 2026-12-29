@@ -117,8 +117,19 @@ export function Header() {
   const pathname = usePathname();
   const { cartCount, wishlist, openCart, openSearch } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileScrolled, setMobileScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<NavItem["megaKey"] | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const isHome = pathname === "/";
+  const isMobileTransparent = isHome && !mobileScrolled && !mobileOpen;
+
+  useEffect(() => {
+    const onScroll = () => setMobileScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -190,21 +201,33 @@ export function Header() {
         </div>
       </div>
 
-      {/* 2. Main Logo Row (Centered Logo, Left Promo, Right Utilities) */}
-      <div className="w-full bg-gradient-to-b from-[#fffafa] to-white">
-        <div className="max-w-[1160px] mx-auto px-5 md:px-6 h-[92px] lg:h-[132px] grid grid-cols-3 items-center">
+      {/* 2. Main Logo Row (Transparent floating overlay on mobile homepage; unchanged on desktop) */}
+      <div
+        className={`w-full transition-all duration-300 z-50 ${
+          isHome ? "fixed top-0 inset-x-0 lg:static" : "sticky top-0 lg:static"
+        } ${
+          isMobileTransparent
+            ? "bg-gradient-to-b from-black/40 via-black/15 to-transparent lg:bg-gradient-to-b lg:from-[#fffafa] lg:to-white"
+            : "bg-white/90 backdrop-blur-md border-b border-[#efe3e3] lg:border-b-0 lg:bg-gradient-to-b lg:from-[#fffafa] lg:to-white lg:backdrop-blur-none"
+        }`}
+      >
+        <div className="max-w-[1160px] mx-auto px-5 md:px-6 h-[78px] lg:h-[132px] grid grid-cols-3 items-center">
           {/* Left: Promo Notice (desktop) / Menu toggle (mobile) */}
           <div className="flex items-center">
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="lg:hidden p-1.5 -ml-1.5 text-[#1e1617] hover:text-[#c99738] transition-colors cursor-pointer"
+              className={`lg:hidden p-1.5 -ml-1.5 transition-colors cursor-pointer ${
+                isMobileTransparent
+                  ? "text-white hover:text-[#e7c980] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                  : "text-[#1e1617] hover:text-[#c99738]"
+              }`}
             >
               {mobileOpen ? (
-                <X className="w-5 h-5" strokeWidth={1.5} />
+                <X className="w-5 h-5" strokeWidth={1.6} />
               ) : (
-                <Menu className="w-5 h-5" strokeWidth={1.5} />
+                <Menu className="w-5 h-5" strokeWidth={1.6} />
               )}
             </button>
             <div className="hidden lg:block leading-snug">
@@ -219,14 +242,22 @@ export function Header() {
 
           {/* Center: Uploaded HUSNYA Logo */}
           <div className="flex justify-center">
-            <Link href="/" aria-label="Husnya by Divya Jaiswal Home" className="block">
+            <Link
+              href="/"
+              aria-label="Husnya by Divya Jaiswal Home"
+              className={`block transition-all duration-300 ${
+                isMobileTransparent
+                  ? "bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-sm lg:bg-transparent lg:backdrop-blur-none lg:p-0"
+                  : ""
+              }`}
+            >
               <Image
                 src="/images/husnya-logo.jpg"
                 alt="Husnya by Divya Jaiswal"
                 width={185}
                 height={114}
                 priority
-                className="h-[62px] lg:h-[88px] w-auto object-contain mix-blend-multiply brightness-[1.04] contrast-[1.08]"
+                className="h-[48px] lg:h-[88px] w-auto object-contain mix-blend-multiply brightness-[1.04] contrast-[1.08]"
               />
             </Link>
           </div>
@@ -237,26 +268,38 @@ export function Header() {
               type="button"
               onClick={openSearch}
               aria-label="Search products"
-              className="p-1 text-[#111111] hover:text-[#b8892a] transition-colors cursor-pointer"
+              className={`p-1 transition-colors cursor-pointer ${
+                isMobileTransparent
+                  ? "text-white hover:text-[#e7c980] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] lg:text-[#111111] lg:hover:text-[#b8892a] lg:drop-shadow-none"
+                  : "text-[#111111] hover:text-[#b8892a]"
+              }`}
             >
-              <Search className="w-[17px] h-[17px]" strokeWidth={1.5} />
+              <Search className="w-[17px] h-[17px]" strokeWidth={1.6} />
             </button>
 
             <Link
               href="/wishlist"
               aria-label="Wishlist"
-              className="lg:hidden relative p-1 text-[#111111] hover:text-[#b8892a] transition-colors"
+              className={`lg:hidden relative p-1 transition-colors ${
+                isMobileTransparent
+                  ? "text-white hover:text-[#e7c980] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                  : "text-[#111111] hover:text-[#b8892a]"
+              }`}
             >
-              <Heart className="w-[17px] h-[17px]" strokeWidth={1.5} />
+              <Heart className="w-[17px] h-[17px]" strokeWidth={1.6} />
             </Link>
 
             <button
               type="button"
               onClick={openCart}
               aria-label={`Shopping bag (${cartCount})`}
-              className="flex items-center gap-1.5 text-[#111111] hover:text-[#b8892a] transition-colors cursor-pointer"
+              className={`flex items-center gap-1.5 transition-colors cursor-pointer ${
+                isMobileTransparent
+                  ? "text-white hover:text-[#e7c980] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] lg:text-[#111111] lg:hover:text-[#b8892a] lg:drop-shadow-none"
+                  : "text-[#111111] hover:text-[#b8892a]"
+              }`}
             >
-              <ShoppingBag className="w-[17px] h-[17px]" strokeWidth={1.5} />
+              <ShoppingBag className="w-[17px] h-[17px]" strokeWidth={1.6} />
               <span className="text-[11px] font-light tracking-[0.06em]">
                 ( {cartCount} )
               </span>
@@ -417,7 +460,11 @@ export function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-b border-[#eaeaea] bg-white px-6 py-5 shadow-md sticky top-0 z-50">
+        <div
+          className={`lg:hidden border-t border-b border-[#eaeaea] bg-white/95 backdrop-blur-md px-6 py-5 shadow-md z-50 ${
+            isHome ? "fixed top-[78px] inset-x-0" : "sticky top-[78px]"
+          }`}
+        >
           <nav className="flex flex-col gap-3.5" aria-label="Mobile Navigation">
             {NAV_LINKS.map((item) => (
               <Link

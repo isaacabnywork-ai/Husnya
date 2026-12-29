@@ -111,7 +111,7 @@ export function HeroCarousel() {
         {extendedSlides.map((slide, idx) => (
           <div
             key={`${slide.id}-${idx}`}
-            className="shrink-0 relative overflow-hidden h-[540px] lg:h-[640px] border-r border-[#e7c980]/20"
+            className="shrink-0 relative overflow-hidden h-[620px] lg:h-[640px] border-r border-[#e7c980]/20"
             style={{ width: `${slideWidthPct}%` }}
           >
             <Link href={slide.ctaHref} className="group block w-full h-full relative">
