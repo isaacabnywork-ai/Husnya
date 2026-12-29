@@ -102,7 +102,7 @@ export function MobileBottomNav() {
           type="button"
           onClick={toggleMobileMenu}
           aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-          className={`flex flex-col items-center justify-center gap-1 py-1.5 transition-colors cursor-pointer ${
+          className={`flex flex-col items-center justify-center gap-1 py-1.5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#c99738] ${
             isMobileMenuOpen ? "text-[#c99738]" : "text-[#5a4a4d] hover:text-[#b86b77]"
           }`}
         >

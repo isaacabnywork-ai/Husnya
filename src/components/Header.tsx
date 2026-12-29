@@ -123,6 +123,7 @@ export function Header() {
     closeMobileMenu,
   } = useStore();
   const [mobileScrolled, setMobileScrolled] = useState(false);
+  const [expandedMobileMenu, setExpandedMobileMenu] = useState<string | null>(null);
   const [activeMega, setActiveMega] = useState<NavItem["megaKey"] | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -434,28 +435,144 @@ export function Header() {
         )}
       </header>
 
-      {/* Mobile Drawer Menu (triggered from bottom nav Menu button) */}
+      {/* Mobile Right-Side Sidebar Drawer with Expandable Sub-Menus */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden fixed bottom-[68px] inset-x-0 border-t border-[#efdcdc] bg-white/95 backdrop-blur-md px-6 py-5 shadow-[0_-12px_32px_rgba(36,23,26,0.12)] z-50">
-          <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={closeMobileMenu}
-                className="text-[12px] uppercase tracking-[0.16em] text-[#1e1617] hover:text-[#c99738] py-1.5 border-b border-[#f5e9eb]"
-              >
-                {item.label}
+        <div
+          className="lg:hidden fixed inset-0 z-[80] flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation Sidebar"
+        >
+          {/* Backdrop */}
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={closeMobileMenu}
+            className="absolute inset-0 bg-[#24171a]/45 backdrop-blur-[2px] cursor-pointer"
+          />
+
+          {/* Slide-In Right Panel */}
+          <aside className="relative w-[84%] max-w-[340px] h-full bg-white shadow-[-16px_0_48px_rgba(36,23,26,0.18)] flex flex-col border-l border-[#efdcdc] animate-slide-in-right">
+            {/* Sidebar Header */}
+            <div className="flex items-center justify-between px-6 py-5 border-b border-[#f0dfe2] bg-[#fffafa]">
+              <Link href="/" onClick={closeMobileMenu} className="block">
+                <Image
+                  src="/images/husnya-logo-transparent.png"
+                  alt="Husnya by Divya Jaiswal"
+                  width={120}
+                  height={76}
+                  className="h-[46px] w-auto object-contain"
+                />
               </Link>
-            ))}
-            <Link
-              href="/admin"
-              onClick={closeMobileMenu}
-              className="text-[12px] uppercase tracking-[0.16em] text-[#b86b77] hover:text-[#c99738] py-1"
-            >
-              Admin
-            </Link>
-          </nav>
+              <button
+                type="button"
+                onClick={closeMobileMenu}
+                aria-label="Close menu"
+                className="w-9 h-9 border border-[#efdcdc] flex items-center justify-center text-[#24171a] hover:bg-[#fcf4f5] hover:border-[#c99738] transition-colors cursor-pointer"
+              >
+                <ChevronDown className="w-4 h-4 -rotate-90" strokeWidth={1.6} />
+              </button>
+            </div>
+
+            {/* Accordion Menu List */}
+            <nav className="flex-1 overflow-y-auto px-6 py-4 divide-y divide-[#f5e9eb]">
+              {NAV_LINKS.map((item) => {
+                const mega = item.megaKey ? getMegaConfig(item.megaKey) : null;
+                const isExpanded = expandedMobileMenu === item.label;
+
+                if (!mega) {
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={closeMobileMenu}
+                      className="flex items-center justify-between py-4 text-[12px] uppercase tracking-[0.18em] text-[#1e1617] hover:text-[#c99738] transition-colors font-medium"
+                    >
+                      {item.label}
+                      <ArrowRight className="w-3.5 h-3.5 text-[#c99738]/70" strokeWidth={1.5} />
+                    </Link>
+                  );
+                }
+
+                return (
+                  <div key={item.label} className="py-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedMobileMenu((prev) =>
+                          prev === item.label ? null : item.label
+                        )
+                      }
+                      aria-expanded={isExpanded}
+                      className={`w-full flex items-center justify-between py-3.5 text-[12px] uppercase tracking-[0.18em] font-medium transition-colors cursor-pointer ${
+                        isExpanded ? "text-[#c99738]" : "text-[#1e1617] hover:text-[#b86b77]"
+                      }`}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-300 ${
+                          isExpanded ? "rotate-180 text-[#c99738]" : "text-[#9c888c]"
+                        }`}
+                        strokeWidth={1.6}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <div className="pl-3 pb-4 pt-1 space-y-2.5 border-l-2 border-[#c99738]/40 ml-1">
+                        {mega.links.map((sub) => (
+                          <Link
+                            key={sub.label}
+                            href={sub.href}
+                            onClick={closeMobileMenu}
+                            className="block text-[13px] font-light text-[#554448] hover:text-[#c99738] transition-colors py-0.5"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                        <Link
+                          href={mega.viewAllHref}
+                          onClick={closeMobileMenu}
+                          className="inline-flex items-center gap-1.5 pt-1 text-[10px] uppercase tracking-[0.18em] text-[#b86b77] font-medium"
+                        >
+                          {mega.viewAllLabel}
+                          <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Sidebar Footer Actions */}
+            <div className="px-6 py-5 border-t border-[#f0dfe2] bg-[#fcf4f5] space-y-3">
+              <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.16em]">
+                <Link
+                  href="/wishlist"
+                  onClick={closeMobileMenu}
+                  className="text-[#4b3b3e] hover:text-[#b86b77]"
+                >
+                  Wishlist ({wishlist.length})
+                </Link>
+                <Link
+                  href="/admin"
+                  onClick={closeMobileMenu}
+                  className="text-[#b86b77] hover:text-[#c99738] font-medium"
+                >
+                  Admin
+                </Link>
+              </div>
+              <a
+                href={BRAND_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full py-2.5 border border-[#c99738]/50 bg-white text-[10px] uppercase tracking-[0.18em] text-[#24171a] hover:bg-[#c99738] hover:text-white transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5" strokeWidth={1.5} />
+                {BRAND_INFO.instagramHandle}
+              </a>
+            </div>
+          </aside>
         </div>
       )}
     </>
