@@ -211,7 +211,7 @@ export function Footer() {
         type="button"
         onClick={scrollToTop}
         aria-label="Back to top"
-        className="fixed bottom-6 right-6 z-40 w-[40px] h-[40px] bg-[#c99738] hover:bg-[#b86b77] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+        className="fixed bottom-24 lg:bottom-6 right-5 lg:right-6 z-40 w-[40px] h-[40px] bg-[#c99738] hover:bg-[#b86b77] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
       >
         <ChevronUp className="w-4 h-4" strokeWidth={2} />
       </button>

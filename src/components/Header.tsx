@@ -211,7 +211,7 @@ export function Header() {
             : "bg-white/90 backdrop-blur-md border-b border-[#efe3e3] lg:border-b-0 lg:bg-gradient-to-b lg:from-[#fffafa] lg:via-[#fffdfd] lg:to-white lg:backdrop-blur-none"
         }`}
       >
-        <div className="max-w-[1160px] mx-auto px-5 md:px-6 h-[78px] lg:h-[132px] grid grid-cols-3 items-center">
+        <div className="max-w-[1160px] mx-auto px-5 md:px-6 h-[68px] lg:h-[132px] flex items-center justify-between lg:grid lg:grid-cols-3">
           {/* Left: Promo Notice (desktop) / Menu toggle (mobile) */}
           <div className="flex items-center">
             <button
@@ -240,33 +240,21 @@ export function Header() {
             </div>
           </div>
 
-          {/* Center: Uploaded HUSNYA Logo (light PNG on transparent mobile header, dark PNG on scrolled mobile, original on desktop) */}
-          <div className="flex justify-center">
+          {/* Center: Uploaded HUSNYA Logo (desktop only — logo is in bottom nav on mobile) */}
+          <div className="hidden lg:flex justify-center">
             <Link href="/" aria-label="Husnya by Divya Jaiswal Home" className="block">
-              <Image
-                src={
-                  isMobileTransparent
-                    ? "/images/husnya-logo-mobile-light.png"
-                    : "/images/husnya-logo-transparent.png"
-                }
-                alt="Husnya by Divya Jaiswal"
-                width={185}
-                height={114}
-                priority
-                className="lg:hidden h-[52px] w-auto object-contain"
-              />
               <Image
                 src="/images/husnya-logo.jpg"
                 alt="Husnya by Divya Jaiswal"
                 width={185}
                 height={114}
                 priority
-                className="hidden lg:block h-[88px] w-auto object-contain mix-blend-multiply brightness-[1.04] contrast-[1.08]"
+                className="h-[88px] w-auto object-contain mix-blend-multiply brightness-[1.04] contrast-[1.08]"
               />
             </Link>
           </div>
 
-          {/* Right: Search & Cart */}
+          {/* Right: Search (mobile & desktop) + Cart (desktop only) */}
           <div className="flex items-center justify-end gap-4 lg:gap-6">
             <button
               type="button"
@@ -278,30 +266,14 @@ export function Header() {
                   : "text-[#111111] hover:text-[#b8892a]"
               }`}
             >
-              <Search className="w-[17px] h-[17px]" strokeWidth={1.6} />
+              <Search className="w-[18px] h-[18px]" strokeWidth={1.6} />
             </button>
-
-            <Link
-              href="/wishlist"
-              aria-label="Wishlist"
-              className={`lg:hidden relative p-1 transition-colors ${
-                isMobileTransparent
-                  ? "text-white hover:text-[#e7c980] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
-                  : "text-[#111111] hover:text-[#b8892a]"
-              }`}
-            >
-              <Heart className="w-[17px] h-[17px]" strokeWidth={1.6} />
-            </Link>
 
             <button
               type="button"
               onClick={openCart}
               aria-label={`Shopping bag (${cartCount})`}
-              className={`flex items-center gap-1.5 transition-colors cursor-pointer ${
-                isMobileTransparent
-                  ? "text-white hover:text-[#e7c980] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] lg:text-[#111111] lg:hover:text-[#b8892a] lg:drop-shadow-none"
-                  : "text-[#111111] hover:text-[#b8892a]"
-              }`}
+              className="hidden lg:flex items-center gap-1.5 text-[#111111] hover:text-[#b8892a] transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-[17px] h-[17px]" strokeWidth={1.6} />
               <span className="text-[11px] font-light tracking-[0.06em]">
@@ -466,7 +438,7 @@ export function Header() {
       {mobileOpen && (
         <div
           className={`lg:hidden border-t border-b border-[#eaeaea] bg-white/95 backdrop-blur-md px-6 py-5 shadow-md z-50 ${
-            isHome ? "fixed top-[78px] inset-x-0" : "sticky top-[78px]"
+            isHome ? "fixed top-[68px] inset-x-0" : "sticky top-[68px]"
           }`}
         >
           <nav className="flex flex-col gap-3.5" aria-label="Mobile Navigation">
