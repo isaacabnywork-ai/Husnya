@@ -8,8 +8,7 @@ import {
   Search,
   Heart,
   ShoppingBag,
-  Menu,
-  X,
+  Home,
   Instagram,
   ChevronDown,
   ArrowRight,
@@ -115,14 +114,20 @@ function getMegaConfig(key: NonNullable<NavItem["megaKey"]>): {
 
 export function Header() {
   const pathname = usePathname();
-  const { cartCount, wishlist, openCart, openSearch } = useStore();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const {
+    cartCount,
+    wishlist,
+    openCart,
+    openSearch,
+    isMobileMenuOpen,
+    closeMobileMenu,
+  } = useStore();
   const [mobileScrolled, setMobileScrolled] = useState(false);
   const [activeMega, setActiveMega] = useState<NavItem["megaKey"] | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isHome = pathname === "/";
-  const isMobileTransparent = isHome && !mobileScrolled && !mobileOpen;
+  const isMobileTransparent = isHome && !mobileScrolled && !isMobileMenuOpen;
 
   useEffect(() => {
     const onScroll = () => setMobileScrolled(window.scrollY > 36);
@@ -132,9 +137,9 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
+    closeMobileMenu();
     setActiveMega(null);
-  }, [pathname]);
+  }, [pathname, closeMobileMenu]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -212,24 +217,19 @@ export function Header() {
         }`}
       >
         <div className="max-w-[1160px] mx-auto px-5 md:px-6 h-[68px] lg:h-[132px] flex items-center justify-between lg:grid lg:grid-cols-3">
-          {/* Left: Promo Notice (desktop) / Menu toggle (mobile) */}
+          {/* Left: Promo Notice (desktop) / Home button (mobile) */}
           <div className="flex items-center">
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className={`lg:hidden p-1.5 -ml-1.5 transition-colors cursor-pointer ${
+            <Link
+              href="/"
+              aria-label="Home"
+              className={`lg:hidden p-1.5 -ml-1.5 transition-colors ${
                 isMobileTransparent
                   ? "text-white hover:text-[#e7c980] drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
                   : "text-[#1e1617] hover:text-[#c99738]"
               }`}
             >
-              {mobileOpen ? (
-                <X className="w-5 h-5" strokeWidth={1.6} />
-              ) : (
-                <Menu className="w-5 h-5" strokeWidth={1.6} />
-              )}
-            </button>
+              <Home className="w-[20px] h-[20px]" strokeWidth={1.6} />
+            </Link>
             <div className="hidden lg:block leading-snug">
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#b86b77]">
                 Free Shipping
@@ -434,23 +434,27 @@ export function Header() {
         )}
       </header>
 
-      {/* Mobile Drawer Menu */}
-      {mobileOpen && (
-        <div
-          className={`lg:hidden border-t border-b border-[#eaeaea] bg-white/95 backdrop-blur-md px-6 py-5 shadow-md z-50 ${
-            isHome ? "fixed top-[68px] inset-x-0" : "sticky top-[68px]"
-          }`}
-        >
-          <nav className="flex flex-col gap-3.5" aria-label="Mobile Navigation">
+      {/* Mobile Drawer Menu (triggered from bottom nav Menu button) */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden fixed bottom-[68px] inset-x-0 border-t border-[#efdcdc] bg-white/95 backdrop-blur-md px-6 py-5 shadow-[0_-12px_32px_rgba(36,23,26,0.12)] z-50">
+          <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-[12px] uppercase tracking-[0.16em] text-[#111111] hover:text-[#b8892a] py-1 border-b border-[#f2f2f2]"
+                onClick={closeMobileMenu}
+                className="text-[12px] uppercase tracking-[0.16em] text-[#1e1617] hover:text-[#c99738] py-1.5 border-b border-[#f5e9eb]"
               >
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/admin"
+              onClick={closeMobileMenu}
+              className="text-[12px] uppercase tracking-[0.16em] text-[#b86b77] hover:text-[#c99738] py-1"
+            >
+              Admin
+            </Link>
           </nav>
         </div>
       )}

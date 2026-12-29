@@ -165,7 +165,7 @@ export function Footer() {
       <div className="w-full bg-[#1a1013] py-4 px-6 border-t border-[#c99738]/20">
         <div className="max-w-[1160px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:pr-12">
           <p className="text-[12px] font-light text-[#b59fa3] text-center sm:text-left">
-            © {new Date().getFullYear()} Husnya by Divya Jaiswal, All Rights Reserved. Handcrafted in Lucknow, India.
+            © 2026 Husnya by DIVYA JAISWAL. All rights reserved.
           </p>
 
           <a

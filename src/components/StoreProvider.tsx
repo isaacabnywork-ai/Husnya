@@ -14,6 +14,7 @@ interface StoreContextValue {
   wishlist: string[];
   isCartOpen: boolean;
   isSearchOpen: boolean;
+  isMobileMenuOpen: boolean;
   quickViewProduct: Product | null;
   toastMessage: string | null;
   cartCount: number;
@@ -27,6 +28,8 @@ interface StoreContextValue {
   closeCart: () => void;
   openSearch: () => void;
   closeSearch: () => void;
+  toggleMobileMenu: () => void;
+  closeMobileMenu: () => void;
   openQuickView: (product: Product) => void;
   closeQuickView: () => void;
 }
@@ -42,6 +45,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -160,6 +164,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         wishlist,
         isCartOpen,
         isSearchOpen,
+        isMobileMenuOpen,
         quickViewProduct,
         toastMessage,
         cartCount,
@@ -173,6 +178,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         closeCart: () => setIsCartOpen(false),
         openSearch: () => setIsSearchOpen(true),
         closeSearch: () => setIsSearchOpen(false),
+        toggleMobileMenu: () => setIsMobileMenuOpen((prev) => !prev),
+        closeMobileMenu: () => setIsMobileMenuOpen(false),
         openQuickView: (product) => setQuickViewProduct(product),
         closeQuickView: () => setQuickViewProduct(null),
       }}
