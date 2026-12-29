@@ -240,24 +240,24 @@ export function Header() {
             </div>
           </div>
 
-          {/* Center: Uploaded HUSNYA Logo */}
+          {/* Center: Uploaded HUSNYA Logo (transparent PNG on mobile only, original on desktop) */}
           <div className="flex justify-center">
-            <Link
-              href="/"
-              aria-label="Husnya by Divya Jaiswal Home"
-              className={`block transition-all duration-300 ${
-                isMobileTransparent
-                  ? "bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-sm lg:bg-transparent lg:backdrop-blur-none lg:p-0"
-                  : ""
-              }`}
-            >
+            <Link href="/" aria-label="Husnya by Divya Jaiswal Home" className="block">
+              <Image
+                src="/images/husnya-logo-transparent.png"
+                alt="Husnya by Divya Jaiswal"
+                width={185}
+                height={114}
+                priority
+                className="lg:hidden h-[52px] w-auto object-contain"
+              />
               <Image
                 src="/images/husnya-logo.jpg"
                 alt="Husnya by Divya Jaiswal"
                 width={185}
                 height={114}
                 priority
-                className="h-[48px] lg:h-[88px] w-auto object-contain mix-blend-multiply brightness-[1.04] contrast-[1.08]"
+                className="hidden lg:block h-[88px] w-auto object-contain mix-blend-multiply brightness-[1.04] contrast-[1.08]"
               />
             </Link>
           </div>
