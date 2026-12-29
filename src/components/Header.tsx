@@ -207,8 +207,8 @@ export function Header() {
           isHome ? "fixed top-0 inset-x-0 lg:static" : "sticky top-0 lg:static"
         } ${
           isMobileTransparent
-            ? "bg-gradient-to-b from-black/40 via-black/15 to-transparent lg:bg-gradient-to-b lg:from-[#fffafa] lg:to-white"
-            : "bg-white/90 backdrop-blur-md border-b border-[#efe3e3] lg:border-b-0 lg:bg-gradient-to-b lg:from-[#fffafa] lg:to-white lg:backdrop-blur-none"
+            ? "bg-gradient-to-b from-black/40 via-black/15 to-transparent lg:from-[#fffafa] lg:via-[#fffdfd] lg:to-white"
+            : "bg-white/90 backdrop-blur-md border-b border-[#efe3e3] lg:border-b-0 lg:bg-gradient-to-b lg:from-[#fffafa] lg:via-[#fffdfd] lg:to-white lg:backdrop-blur-none"
         }`}
       >
         <div className="max-w-[1160px] mx-auto px-5 md:px-6 h-[78px] lg:h-[132px] grid grid-cols-3 items-center">
