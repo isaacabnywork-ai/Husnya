@@ -52,18 +52,18 @@ export function MobileBottomNav() {
           <Link
             href="/"
             aria-label="Husnya Home"
-            className="relative -mt-7 w-[62px] h-[62px] rounded-full bg-white border-2 border-[#c99738] shadow-[0_8px_24px_rgba(201,151,56,0.32)] flex items-center justify-center p-2.5 transition-transform active:scale-95"
+            className="relative -mt-7 w-[66px] h-[66px] rounded-full bg-white border-2 border-[#c99738] shadow-[0_8px_24px_rgba(201,151,56,0.32)] flex items-center justify-center p-1.5 transition-transform active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c99738]"
           >
             <span
               className="absolute inset-1 rounded-full border border-[#f4d2d7]/70 pointer-events-none"
               aria-hidden="true"
             />
             <Image
-              src="/images/hn-monogram.png"
-              alt="Husnya"
-              width={40}
-              height={40}
-              className="w-8 h-8 object-contain"
+              src="/images/husnya-logo-transparent.png"
+              alt="Husnya by Divya Jaiswal"
+              width={56}
+              height={36}
+              className="w-full h-auto object-contain"
             />
           </Link>
         </div>
