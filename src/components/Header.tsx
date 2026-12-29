@@ -174,6 +174,12 @@ export function Header() {
             Newsletter
           </Link>
           <Link
+            href="/admin"
+            className="text-[#f4dce0]/85 hover:text-[#e7c980] transition-colors text-[11px]"
+          >
+            Admin
+          </Link>
+          <Link
             href="/wishlist"
             aria-label={`Wishlist (${wishlist.length})`}
             className="inline-flex items-center gap-1.5 text-[#e7c980] hover:text-[#f4b6c2] transition-colors"

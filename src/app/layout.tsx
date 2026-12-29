@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Roboto } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/components/StoreProvider";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { CartDrawer } from "@/components/CartDrawer";
-import { SearchOverlay } from "@/components/SearchOverlay";
-import { QuickViewModal } from "@/components/QuickViewModal";
+import { SiteChrome } from "@/components/SiteChrome";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -44,14 +40,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${roboto.variable}`}>
-      <body className="min-h-screen flex flex-col bg-white text-[#111111]">
+      <body className="min-h-screen flex flex-col bg-white text-[#1e1617]">
         <StoreProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <SearchOverlay />
-          <QuickViewModal />
+          <SiteChrome>{children}</SiteChrome>
         </StoreProvider>
       </body>
     </html>

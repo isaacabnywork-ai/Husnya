@@ -85,18 +85,34 @@ export default function CheckoutPage() {
   const codFee = paymentMethod === "cod" ? 49 : 0;
   const grandTotal = Math.max(0, cartSubtotal - discountAmount + shippingFee + codFee);
 
-  const handleApplyPromo = () => {
+  const handleApplyPromo = async () => {
     const code = promoInput.trim().toUpperCase();
     if (!code) return;
-    if (code === "HUSNYA10") {
-      setAppliedPromo("HUSNYA10");
-      setPromoError(null);
-    } else {
-      setPromoError("Invalid code. Try HUSNYA10 for 10% off.");
+    try {
+      const res = await fetch("/api/offers/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, subtotal: cartSubtotal }),
+      });
+      const data = await res.json();
+      if (res.ok && data.valid) {
+        setAppliedPromo(data.code);
+        setPromoError(null);
+      } else {
+        setAppliedPromo(null);
+        setPromoError(data.error || "Invalid code. Try HUSNYA10 for 10% off.");
+      }
+    } catch {
+      if (code === "HUSNYA10") {
+        setAppliedPromo("HUSNYA10");
+        setPromoError(null);
+      } else {
+        setPromoError("Could not validate promo code.");
+      }
     }
   };
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
+  const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !phone.trim() || !address.trim() || !city.trim() || !pincode.trim()) {
       setError("Please fill in all required contact and shipping fields.");
@@ -108,20 +124,53 @@ export default function CheckoutPage() {
     }
     setError(null);
 
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const orderId = `HUS-2026-${randomSuffix}`;
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customerName: fullName.trim(),
+          customerEmail: email.trim(),
+          customerPhone: phone.trim(),
+          shippingAddress: address.trim(),
+          landmark: landmark.trim() || undefined,
+          city: city.trim(),
+          state,
+          pincode: pincode.trim(),
+          giftNote: giftNote.trim() || undefined,
+          shippingMethod,
+          paymentMethod,
+          promoCode: appliedPromo || undefined,
+          items: cart.map((item) => ({
+            productId: item.product.id,
+            name: item.product.name,
+            size: item.size,
+            quantity: item.quantity,
+            unitPrice: item.product.price,
+            image: item.product.images[0],
+          })),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Unable to place order right now.");
+        return;
+      }
 
-    setOrderPlaced({
-      orderId,
-      total: grandTotal,
-      email: email.trim(),
-      name: fullName.trim(),
-      city: city.trim(),
-      state,
-      payment: paymentMethod,
-    });
-    clearCart();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+      setOrderPlaced({
+        orderId: data.order.id,
+        total: data.order.total,
+        email: data.order.customerEmail,
+        name: data.order.customerName,
+        city: data.order.city,
+        state: data.order.state,
+        payment: data.order.paymentMethod,
+      });
+      clearCart();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setError("Network error while placing order. Please try again.");
+    }
   };
 
   if (orderPlaced) {

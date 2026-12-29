@@ -28,6 +28,9 @@ yarn-error.log*
 # env files
 .env*
 
+# local runtime json database
+/.data/
+
 # vercel
 .vercel
 
