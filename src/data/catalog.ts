@@ -423,6 +423,27 @@ export const TESTIMONIALS = [
     author: "Ritika Verma",
     city: "Bengaluru",
   },
+  {
+    id: "t4",
+    quote:
+      "The Dusty Rose kurta and oxidized mirror jhumkas looked straight out of a festive editorial. True Lucknowi elegance delivered right home.",
+    author: "Kavya Kapoor",
+    city: "Jaipur",
+  },
+  {
+    id: "t5",
+    quote:
+      "So soft, breathable, and finely embroidered! I wore the Blush Coral sleeveless kurti all day at a summer brunch without a single crease.",
+    author: "Priya Menon",
+    city: "Hyderabad",
+  },
+  {
+    id: "t6",
+    quote:
+      "From the handwritten gift note to the delicate floral scrunchie, every detail from Husnya feels genuinely thoughtful and royal.",
+    author: "Neha Malhotra",
+    city: "Chandigarh",
+  },
 ];
 
 export function formatINR(amount: number): string {

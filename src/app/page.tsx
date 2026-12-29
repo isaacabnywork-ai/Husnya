@@ -6,7 +6,8 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 import { ProductCard } from "@/components/ProductCard";
 import { OrnamentDivider } from "@/components/OrnamentDivider";
 import { Reveal } from "@/components/Reveal";
-import { PRODUCTS, CATEGORIES, TESTIMONIALS } from "@/data/catalog";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
+import { PRODUCTS, CATEGORIES } from "@/data/catalog";
 
 const MARQUEE_ITEMS = [
   "Authentic Lucknowi Chikankari",
@@ -213,42 +214,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Patron Notes / Testimonials (Blush Pink + Delicate Gold Corners) */}
-      <section className="w-full bg-[#fcf4f5] py-20">
-        <div className="max-w-[1160px] mx-auto px-6">
-          <Reveal>
-            <div className="text-center mb-12">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-[#b86b77] font-medium mb-2">
-                Love Notes
-              </p>
-              <h2 className="font-serif text-[32px] md:text-[38px] font-normal text-[#1e1617]">
-                Words from Our Patrons
-              </h2>
-              <OrnamentDivider />
-            </div>
-          </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-9">
-            {TESTIMONIALS.map((t, i) => (
-              <Reveal key={t.id} delayMs={i * 90}>
-                <blockquote className="relative bg-white p-9 border border-[#efdcdc] shadow-[0_8px_28px_rgba(184,107,119,0.08)] flex flex-col justify-between h-full">
-                  {/* Delicate gold corner flourishes */}
-                  <span className="absolute top-2 left-2 w-3.5 h-3.5 border-t border-l border-[#c99738]" aria-hidden="true" />
-                  <span className="absolute top-2 right-2 w-3.5 h-3.5 border-t border-r border-[#c99738]" aria-hidden="true" />
-                  <span className="absolute bottom-2 left-2 w-3.5 h-3.5 border-b border-l border-[#c99738]" aria-hidden="true" />
-                  <span className="absolute bottom-2 right-2 w-3.5 h-3.5 border-b border-r border-[#c99738]" aria-hidden="true" />
-
-                  <p className="font-serif text-[18px] italic text-[#3a2a2e] leading-relaxed mb-6">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <div className="text-[11px] uppercase tracking-[0.16em] text-[#8a7579]">
-                    <span className="text-[#b86b77] font-medium">{t.author}</span> — {t.city}
-                  </div>
-                </blockquote>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 5. Patron Notes / Seamless Animated Testimonials Slider */}
+      <TestimonialsSlider />
     </div>
   );
 }
