@@ -161,11 +161,49 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Copyright Strip */}
-      <div className="w-full bg-[#1a1013] py-5 px-6 text-center border-t border-[#c99738]/20">
-        <p className="text-[12px] font-light text-[#b59fa3]">
-          © {new Date().getFullYear()} Husnya by Divya Jaiswal, All Rights Reserved. Handcrafted in Lucknow, India.
-        </p>
+      {/* Bottom Copyright Strip with Theme-Matched ABNY Web Trademark Pill */}
+      <div className="w-full bg-[#1a1013] py-4 px-6 border-t border-[#c99738]/20">
+        <div className="max-w-[1160px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:pr-12">
+          <p className="text-[12px] font-light text-[#b59fa3] text-center sm:text-left">
+            © {new Date().getFullYear()} Husnya by Divya Jaiswal, All Rights Reserved. Handcrafted in Lucknow, India.
+          </p>
+
+          <a
+            href="https://abnyweb.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Powered by ABNY Web"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-[#c99738]/55 bg-[#2a1a1f] hover:border-[#e7c980] hover:bg-[#341f24] px-3.5 py-1.5 shadow-[0_4px_14px_rgba(201,151,56,0.12)] transition-all duration-300 shrink-0"
+          >
+            {/* Hexagon ABNY emblem */}
+            <span className="relative flex items-center justify-center w-6 h-6 shrink-0">
+              <svg viewBox="0 0 28 28" className="w-6 h-6" aria-hidden="true">
+                <polygon
+                  points="14,1.5 25,7.8 25,20.2 14,26.5 3,20.2 3,7.8"
+                  fill="#fff8f8"
+                  stroke="#c99738"
+                  strokeWidth="1.6"
+                />
+              </svg>
+              <span className="absolute text-[5.5px] font-bold tracking-[0.04em] text-[#24171a] leading-none">
+                ABNY
+              </span>
+            </span>
+
+            <span className="text-[11px] tracking-[0.03em] leading-none whitespace-nowrap">
+              <span className="text-[#e8cfd4] font-light">Powered by </span>
+              <span className="text-[#e7c980] group-hover:text-[#f4b6c2] font-semibold transition-colors">
+                ABNY Web
+              </span>
+            </span>
+
+            {/* Soft glowing status dot */}
+            <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#e7c980]/35" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 m-auto bg-[#c99738] group-hover:bg-[#f4b6c2] transition-colors" />
+            </span>
+          </a>
+        </div>
       </div>
 
       {/* Floating Gold Back-to-Top Square */}
