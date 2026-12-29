@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-surface: #fcf5f5;
+  --color-blush: #f9ecee;
+  --color-blush-border: #efdcdc;
+  --color-rose: #b86b77;
+  --color-rose-dark: #944e59;
+  --color-foreground: #1e1617;
+  --color-muted: #766669;
+  --color-border: #efe3e3;
+  --color-gold: #c99738;
+  --color-gold-dark: #a87b26;
+  --color-gold-light: #e7c980;
+  --color-plum: #24171a;
+  --color-plum-dark: #1a1012;
+  --font-sans: var(--font-roboto), "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #1e1617;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #1e1617;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fcf5f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dfc3c6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c99738;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Infinite seamless marquee ticker */
+@keyframes husnya-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: husnya-marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Ken Burns breathing zoom on hero images */
+@keyframes ken-burns-soft {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-soft 9s ease-in-out infinite alternate;
+}
+
+/* Progress bar fill for seamless hero carousel */
+@keyframes slide-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slide-progress 4.6s linear forwards;
+}
+
+/* Subtle decorative Lucknowi jaal lattice pattern */
+.bg-jaal-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c99738' stroke-opacity='0.11' stroke-width='0.8'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M28 0v8M28 48v8M0 28h8M48 28h8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Gold shimmer CTA button */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 245, 215, 0.35) 50%,
+    transparent 100%
+  );
+  transition: left 0.7s ease;
+}
+
+.btn-gold-shimmer:hover::after {
+  left: 140%;
+}
