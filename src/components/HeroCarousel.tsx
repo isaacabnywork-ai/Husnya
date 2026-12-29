@@ -131,8 +131,8 @@ export function HeroCarousel() {
               {/* Delicate gold inset frame on hover */}
               <div className="absolute inset-3 border border-[#e7c980]/0 group-hover:border-[#e7c980]/45 transition-all duration-500 pointer-events-none" />
 
-              {/* Elegant Blush-Plum Caption Bar (lifted above pill on mobile only) */}
-              <div className="absolute inset-x-5 bottom-16 md:bottom-5 bg-[#24171a]/70 backdrop-blur-[3px] border border-[#e7c980]/30 py-3.5 md:py-4 px-5 text-center text-white translate-y-1 opacity-95 md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-500">
+              {/* Elegant Blush-Plum Caption Bar (lifted cleanly above pill on all screens) */}
+              <div className="absolute inset-x-5 bottom-16 bg-[#24171a]/70 backdrop-blur-[3px] border border-[#e7c980]/30 py-3.5 md:py-4 px-5 text-center text-white translate-y-1 opacity-95 md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-500">
                 <p className="text-[10px] uppercase tracking-[0.26em] text-[#e7c980] mb-1">
                   {slide.eyebrow}
                 </p>
@@ -164,7 +164,7 @@ export function HeroCarousel() {
       </button>
 
       {/* Dynamic Island–style Pill Progress Dots */}
-      <div className="absolute bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-[#24171a]/75 backdrop-blur-md px-4 py-2.5 rounded-full border border-[#e7c980]/30 shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-500">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-[#24171a]/75 backdrop-blur-md px-4 py-2.5 rounded-full border border-[#e7c980]/30 shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-500">
         {HERO_SLIDES.map((s, i) => {
           const isActive = i === activeRealIndex;
           return (
